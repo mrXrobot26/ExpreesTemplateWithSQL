@@ -34,7 +34,10 @@ const loginUser = asyncHandler(async (req, res) => {
 });
 
 const registerUser = asyncHandler(async (req, res) => {
-  const { name, email, password, role } = req.body;
+  const { name, email, password } = req.body;
+  if (!password || !email) {
+    throw new APIError("Missing credentials", 400);
+  }
   const userExists = await prisma.user.findFirst({
     where: { email },
   });
@@ -43,13 +46,12 @@ const registerUser = asyncHandler(async (req, res) => {
   }
   const hashedPassword = await bcrypt.hash(password, 12);
   const user = await prisma.user.create({
-    data: { name, email, password: hashedPassword, role },
+    data: { name, email, password: hashedPassword, role: "USER" },
   });
   const responseData = {
     id: user.id,
     name: user.name,
     email: user.email,
-    role: user.role,
     token: generateToken(user.id, user.role),
   };
   APIResponse.send(

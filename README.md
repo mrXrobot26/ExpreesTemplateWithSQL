@@ -169,8 +169,7 @@ _\* Users can only access their own resources unless they have admin privileges_
    {
      "name": "John Doe",
      "email": "john@example.com",
-     "password": "securePassword123",
-     "passwordConfirm": "securePassword123"
+     "password": "securePassword123"
    }
    ```
 
